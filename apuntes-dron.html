@@ -72,6 +72,19 @@ ol.pasos li { margin-bottom: 4px; }
 
 .nota { color: var(--muted); font-size: 0.95rem; }
 
+/* Fórmulas */
+.formulas { display: flex; flex-direction: column; gap: 14px; margin-bottom: 16px; }
+.f { border-top: 1px solid var(--line); padding-top: 12px; }
+.f p { margin: 0; }
+.f-nombre { font-weight: 700; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; }
+.f-paso { font-weight: 400; font-size: 0.85rem; color: var(--muted); }
+.math {
+  font-family: "Cambria Math", "STIX Two Math", Cambria, "Times New Roman", serif;
+  font-size: 1.35rem; padding: 6px 0; overflow-x: auto; white-space: nowrap;
+}
+.math i, .ejemplo i, .f-desc i { font-family: "Cambria Math", "STIX Two Math", Cambria, "Times New Roman", serif; }
+.f-desc { color: var(--muted); font-size: 0.95rem; }
+
 /* Gráfica */
 .grafica { overflow-x: auto; }
 .grafica svg { width: 100%; min-width: 320px; height: auto; display: block; }
@@ -360,6 +373,72 @@ intercept = y1 - slope * x1</code></pre>
     <pre><code>main()</code></pre>
     <p>Las funciones con <code>def</code> son como recetas guardadas. <code>main()</code> significa “ahora sí, ejecuta la función principal”.</p>
     <p>Sin esta línea, Python leería todas las recetas, pero nunca cocinaría ninguna.</p>
+  </section>
+
+  <section>
+    <p class="label">Resumen</p>
+    <h2>Fórmulas matemáticas del programa</h2>
+    <p>Estas son las fórmulas que usa el programa, escritas como en la clase de álgebra.</p>
+
+    <div class="formulas">
+      <div class="f">
+        <p class="f-nombre">Distancia recorrida <span class="f-paso">Paso 2</span></p>
+        <p class="math"><i>d</i> = <i>v</i> · <i>t</i></p>
+        <p class="f-desc"><i>d</i> = distancia, <i>v</i> = velocidad, <i>t</i> = tiempo</p>
+      </div>
+
+      <div class="f">
+        <p class="f-nombre">Tiempo de viaje <span class="f-paso">Paso 3</span></p>
+        <p class="math"><i>t</i> = <i>d</i> ÷ <i>v</i></p>
+        <p class="f-desc">Es la misma fórmula de la distancia, despejando <i>t</i>.</p>
+      </div>
+
+      <div class="f">
+        <p class="f-nombre">Altura: función cuadrática <span class="f-paso">Paso 4</span></p>
+        <p class="math"><i>h</i>(<i>t</i>) = −0.5<i>t</i><sup>2</sup> + 4<i>t</i> + <i>h</i><sub>0</sub></p>
+        <p class="f-desc"><i>h</i><sub>0</sub> = altura inicial. Su gráfica es una parábola que abre hacia abajo, porque el número que acompaña a <i>t</i><sup>2</sup> es negativo. Su punto más alto está en <i>t</i> = 4.</p>
+      </div>
+
+      <div class="f">
+        <p class="f-nombre">Batería restante <span class="f-paso">Paso 5</span></p>
+        <p class="math"><i>B</i>(<i>t</i>) = máx(0, <i>B</i><sub>0</sub> − 0.2<i>t</i>)</p>
+        <p class="f-desc"><i>B</i><sub>0</sub> = batería inicial. Baja 0.2% por segundo y nunca es menor que 0.</p>
+      </div>
+
+      <div class="f">
+        <p class="f-nombre">Fórmula de la distancia: teorema de Pitágoras <span class="f-paso">Paso 10</span></p>
+        <p class="math"><i>d</i> = √( (<i>x</i><sub>2</sub> − <i>x</i><sub>1</sub>)<sup>2</sup> + (<i>y</i><sub>2</sub> − <i>y</i><sub>1</sub>)<sup>2</sup> )</p>
+        <p class="f-desc">Viene de <i>a</i><sup>2</sup> + <i>b</i><sup>2</sup> = <i>c</i><sup>2</sup>: los dos lados rectos del triángulo y la diagonal.</p>
+      </div>
+
+      <div class="f">
+        <p class="f-nombre">Pendiente <span class="f-paso">Paso 12</span></p>
+        <p class="math"><i>m</i> = (<i>y</i><sub>2</sub> − <i>y</i><sub>1</sub>) ÷ (<i>x</i><sub>2</sub> − <i>x</i><sub>1</sub>)</p>
+        <p class="f-desc">Cuánto sube entre cuánto avanza a la derecha.</p>
+      </div>
+
+      <div class="f">
+        <p class="f-nombre">Intersección con el eje <i>y</i> <span class="f-paso">Paso 12</span></p>
+        <p class="math"><i>b</i> = <i>y</i><sub>1</sub> − <i>m</i> · <i>x</i><sub>1</sub></p>
+        <p class="f-desc">Cuánto vale <i>y</i> cuando <i>x</i> es 0.</p>
+      </div>
+
+      <div class="f">
+        <p class="f-nombre">Ecuación de la recta: función lineal <span class="f-paso">Paso 12</span></p>
+        <p class="math"><i>y</i> = <i>m</i><i>x</i> + <i>b</i></p>
+        <p class="f-desc">El camino del dron en el mapa. Si <i>x</i><sub>1</sub> = <i>x</i><sub>2</sub>, la recta es vertical: <i>x</i> = <i>x</i><sub>1</sub>.</p>
+      </div>
+    </div>
+
+    <div class="ejemplo">
+      <p class="big">Ejemplo completo: de (0, 0) a (30, 40), a 5 m/s, altura inicial 10 m, batería 100%</p>
+      <p><i>d</i> = √(30<sup>2</sup> + 40<sup>2</sup>) = √2500 = 50 m</p>
+      <p><i>t</i> = 50 ÷ 5 = 10 s</p>
+      <p><i>m</i> = 40 ÷ 30 ≈ 1.33, &nbsp; <i>b</i> = 0 − 1.33 · 0 = 0 &nbsp;→&nbsp; <i>y</i> = 1.33<i>x</i></p>
+      <p><i>B</i>(10) = 100 − 0.2 · 10 = 98%</p>
+      <p><i>h</i>(4) = −0.5 · 16 + 4 · 4 + 10 = 18 m (lo más alto)</p>
+    </div>
+    <p class="nota">Los números −0.5, 4 y 0.2 los eligió quien escribió el programa. Es un ejemplo de práctica, no cómo vuela un dron de verdad.</p>
   </section>
 </main>
 
